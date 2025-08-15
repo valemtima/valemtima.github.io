@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>🖤🖤🖤</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      font-family: sans-serif;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+body::before {
+  content: "DALE COLOR A MIS DÍAS EN NEGRO Y BLANCO ESCAPA CONMIGO LUEGO DE ASALTAR UN BANCO DAME UN AMOR FRANCO SÉ MI CÓMPLICE,MI DESPERTADOR,MI FE,LA MEJOR VEZ QUE BESÉ VEN Y LLÉNAME DE TI EL VACÍO DEL PECHO DÉJAME PEDIR PERDÓN POR LOS GRITOS QUE OTROS TE HAN HECHO SÉ MI ROCK N′ LOVE, NO MI ROCK N′ ROLLA TOMA       HORAS DE MÍ,   DAME TIEMPO A SOLAS DIME   POR QUÉ LLORAS,SÉ MI DINAMITA QUIÉN INSPIRA LO QUE ESCRIBO Y MI ACTRIZ PORNO FAVORITA A VECES INVITA TÚ,TÚ,TÚMBATE EN MI VIENTRE DÉJAME ELOGIARTE LA BOCA Y LEERTE LA MENTE UN ROCK AND LOVE QUE NO MIENTE UNO SIN RECLAM";
+  white-space: pre-wrap;
+  font-size: 41px;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.07);
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: black;
+  z-index: -1;
+  padding: 10px;
+  line-height: 1.3;
+}
+
+    .container {
+      position: relative;
+      width: 320px;
+      height: 220px;
+      cursor: pointer;
+      perspective: 1200px;
+    }
+    .envelope {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(#d07d2a, #753700);
+      border: 2px solid #ffffff;
+      border-radius: 6px;
+      z-index: 1;
+      overflow: hidden;
+    }
+    .flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 50%;
+      background: #9c5916;
+      border: 2px solid #ffffff;
+      clip-path: polygon(0 0, 50% 100%, 100% 0);
+      transform-origin: top;
+      transition: transform 0.6s ease-in-out;
+      z-index: 3;
+      border-bottom: 0px solid #ffffff;
+    }
+    .letter {
+      position: absolute;
+      bottom: -100%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 88%;
+      height: 78%;
+      background: #fff7ec;
+      border: 2px solid #2a2a2a;
+      padding: 15px;
+      box-sizing: border-box;
+      transition: bottom 0.8s ease-in-out;
+      z-index: 2;
+      border-radius: 4px;
+      opacity: 0;
+    }
+    .letter h3 {
+      margin-top: 0;
+    }
+    .open .flap {
+      transform: rotateX(180deg);
+    }
+    .open.show-letter .letter {
+      bottom: 10px;
+      opacity: 1;
+      transition: bottom 0.8s ease-in-out, opacity 0.5s ease-in-out;
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="container">
+    <div class="envelope"></div>
+    <div class="flap"></div>
+    <div class="letter">
+      <h3>Lina 🖤 </h3>
+      <p>"Contigo en las buenas, en las malas en esta vida y en la otra."</p>
+      <img id="miBoton" src="image.png" alt="Botón" width="200" style="display:block;margin:10px auto;cursor:pointer;">
+    </div>
+  </div>
+  
+<audio id="music" src="rock.mp3" preload="auto"></audio>
+  <script>
+    const container = document.getElementById('container');
+    const music = document.getElementById('music');
+    let isOpen = false;
+
+    container.addEventListener('click', () => {
+      if (!isOpen) {
+        isOpen = true;
+        container.classList.add('open');
+        setTimeout(() => {
+          container.classList.add('show-letter');
+          music.currentTime = 0;
+          music.play();
+        }, 600);
+      } else {
+        isOpen = false;
+        container.classList.remove('show-letter');
+        setTimeout(() => {
+          container.classList.remove('open');
+        }, 400);
+        music.pause();
+        music.currentTime = 0;
+      }
+    });
+  </script>
+</body>
+</html>
